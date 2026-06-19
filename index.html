@@ -1387,8 +1387,14 @@ async function supabaseInsert(table,payload){
 const SHEET_WEBHOOK_URL='https://script.google.com/macros/s/AKfycbwEQgPSvaG78MkCwjmZyJsi7e-tgrMPHTi_FjFNwGLXLicxp5jHLGIUd5TY6hhC2befsA/exec';
 function pushToSheet(type,payload){
   if(!SHEET_WEBHOOK_URL||SHEET_WEBHOOK_URL.indexOf('PASTE_')===0)return;
-  fetch(SHEET_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({type:type},payload))})
-    .catch(err=>console.error('Sheet sync failed (booking is still saved in Supabase):',err));
+  // mode:'no-cors' is required — Google Apps Script blocks cross-origin responses
+  // but the POST still goes through and data is written to the Sheet
+  fetch(SHEET_WEBHOOK_URL+'?type='+encodeURIComponent(type),{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(Object.assign({type:type},payload))
+  }).catch(err=>console.warn('Sheet sync warning (data saved in Supabase):', err));
 }
 /* ── EmailJS: booking confirmation emails, sent straight from the browser ──
    Free account at emailjs.com → create a Service + Template → paste the 3
