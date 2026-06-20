@@ -309,14 +309,95 @@ footer{background:var(--t900);color:#fff}
 .ft-fi option{color:var(--sb);background:#fff}
 .ft-bot{border-top:1px solid rgba(255,255,255,.07)}
 .ft-bot-in{max-width:1180px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(167,216,228,.45)}
+/* ── Hamburger button (hidden on desktop) ── */
+.ham-btn{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;background:none;border:1.5px solid var(--sbr);border-radius:8px;cursor:pointer;padding:8px;flex-shrink:0}
+.ham-btn span{display:block;width:20px;height:2px;background:var(--sb);border-radius:2px;transition:all .3s}
+.ham-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.ham-btn.open span:nth-child(2){opacity:0}
+.ham-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr}.hero-left{min-height:280px}.hero-right{padding:36px 22px}.hh1{font-size:34px}
-  .svc-grid{grid-template-columns:1fr 1fr}.doc-grid{grid-template-columns:1fr 1fr}.blog-grid{grid-template-columns:1fr 1fr}
-  .loc-grid{grid-template-columns:1fr}.gal-grid{grid-template-columns:repeat(2,1fr)}.tgrid{grid-template-columns:1fr}
-  .stats-in{grid-template-columns:repeat(2,1fr);gap:16px}.dash-kpi{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}
-  .ft{grid-template-columns:1fr 1fr}.emg-in{grid-template-columns:1fr}.emg-btns{align-items:flex-start}
-  .form-row{grid-template-columns:1fr}.navlinks{display:none}.fstrip-in{grid-template-columns:repeat(2,1fr)}.dg{grid-template-columns:repeat(3,1fr)}
-  .pbanner h1{font-size:30px}
+  /* NAV */
+  .ham-btn{display:flex}
+  .navlinks{
+    display:none;position:fixed;top:62px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;align-items:stretch;gap:0;
+    padding:12px 0 24px;overflow-y:auto;z-index:9998;
+    border-top:1px solid var(--sbr);box-shadow:0 8px 32px rgba(11,110,143,.12)
+  }
+  .navlinks.open{display:flex}
+  .navlinks a{padding:16px 24px;font-size:15px;border-radius:0;border-bottom:1px solid var(--sbr)}
+  .navlinks a:last-child{border-bottom:none}
+  .btn-book{font-size:11px;padding:8px 12px}
+
+  /* HERO */
+  .hero{grid-template-columns:1fr}
+  .hero-left{min-height:240px}
+  .hero-right{padding:28px 18px}
+  .hh1{font-size:28px}
+  .hp{font-size:13px}
+
+  /* STATS */
+  .stats-in{grid-template-columns:repeat(2,1fr);gap:0}
+  .si{padding:16px 8px;border-right:1px solid var(--sbr);border-bottom:1px solid var(--sbr)}
+  .si:nth-child(2n){border-right:none}
+  .si:nth-child(n+3){border-bottom:none}
+  .snum{font-size:26px}
+
+  /* FEATURES STRIP */
+  .fstrip-in{grid-template-columns:repeat(2,1fr);gap:16px}
+
+  /* DEPARTMENTS GRID */
+  .dg{grid-template-columns:repeat(3,1fr)}
+
+  /* SERVICE CARDS */
+  .svc-grid{grid-template-columns:1fr}
+
+  /* DOCTOR GRID PAGE */
+  .doc-grid{grid-template-columns:1fr}
+
+  /* DOCTOR CAROUSEL — show 1 card at a time */
+  .doc-carousel-wrap{padding:0 44px}
+  .doc-carousel-card{flex:0 0 100%;min-width:100%}
+
+  /* BLOG */
+  .blog-grid{grid-template-columns:1fr}
+
+  /* LOCATIONS */
+  .loc-grid{grid-template-columns:1fr}
+
+  /* GALLERY */
+  .gal-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* DASHBOARD */
+  .dash-kpi{grid-template-columns:1fr 1fr}
+  .tgrid{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+
+  /* FOOTER */
+  .ft{grid-template-columns:1fr 1fr}
+  .emg-in{grid-template-columns:1fr}
+  .emg-btns{align-items:flex-start}
+
+  /* FORMS */
+  .form-row{grid-template-columns:1fr}
+
+  /* PAGE BANNERS */
+  .pbanner h1{font-size:26px}
+
+  /* ABOUT PAGE */
+  .about-grid{grid-template-columns:1fr!important}
+}
+
+@media(max-width:480px){
+  /* Extra small phones */
+  .dg{grid-template-columns:repeat(2,1fr)}
+  .ft{grid-template-columns:1fr}
+  .dash-kpi{grid-template-columns:1fr}
+  .fstrip-in{grid-template-columns:1fr 1fr}
+  .hh1{font-size:24px}
+  .stats-in{grid-template-columns:repeat(2,1fr)}
+  .btn-book{display:none}/* hide on tiny screens, hamburger has Book Appointment link */
 }
 
 /* ── Doctor Carousel ── */
@@ -360,22 +441,27 @@ footer{background:var(--t900);color:#fff}
 
 <!-- NAVBAR -->
 <header class="nav"><div class="nav-in">
-  <div class="logo" onclick="showPage('home')">
+  <div class="logo" onclick="showPage('home');closeMobileNav()">
     <img class="logo-img" src="https://sriambalhealthcare.com/wp-content/uploads/2024/06/logo-sri-ambal.png" alt="Sri Ambal Healthcare" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
     <div class="logo-fb" style="display:none;align-items:center;gap:10px"><div class="logo-ic"><span>S</span></div><div><div class="logo-t">Sri Ambal</div><div class="logo-s">Healthcare</div></div></div>
   </div>
-  <nav class="navlinks">
-    <a onclick="showPage('home')" class="act" id="nav-home">Home</a>
-    <a onclick="showPage('about')" id="nav-about">About Us</a>
-    <a onclick="showPage('specialities')" id="nav-spec">Our Specialities</a>
-    <a onclick="showPage('doctors')" id="nav-doc">Doctors</a>
-    <a onclick="showPage('locations')" id="nav-loc">Locations</a>
-    <a onclick="showPage('gallery')" id="nav-gal">Gallery</a>
-    <a onclick="showPage('blog')" id="nav-blog">Blog</a>
-    <a onclick="showPage('dashboard')" id="nav-dash">📊 Dashboard</a>
-    <a onclick="showPage('contact')" id="nav-con">Contact Us</a>
+  <nav class="navlinks" id="navlinks">
+    <a onclick="showPage('home');closeMobileNav()" class="act" id="nav-home">Home</a>
+    <a onclick="showPage('about');closeMobileNav()" id="nav-about">About Us</a>
+    <a onclick="showPage('specialities');closeMobileNav()" id="nav-spec">Our Specialities</a>
+    <a onclick="showPage('doctors');closeMobileNav()" id="nav-doc">Doctors</a>
+    <a onclick="showPage('locations');closeMobileNav()" id="nav-loc">Locations</a>
+    <a onclick="showPage('gallery');closeMobileNav()" id="nav-gal">Gallery</a>
+    <a onclick="showPage('blog');closeMobileNav()" id="nav-blog">Blog</a>
+    <a onclick="showPage('dashboard');closeMobileNav()" id="nav-dash">📊 Dashboard</a>
+    <a onclick="showPage('contact');closeMobileNav()" id="nav-con">Contact Us</a>
   </nav>
-  <button class="btn-book" onclick="openModal()">📅 Book Appointment</button>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="btn-book" onclick="openModal()">📅 Book Appointment</button>
+    <button class="ham-btn" id="hamBtn" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </div></header>
 <!-- HOME PAGE -->
 <div class="page active" id="page-home">
@@ -1430,6 +1516,30 @@ function submitContactForm(){
 
 // Page navigation
 const NM={home:'home',about:'about',specialities:'spec',doctors:'doc',locations:'loc',gallery:'gal',blog:'blog',dashboard:'dash',contact:'con'};
+// Mobile nav
+function toggleMobileNav(){
+  const nav=document.getElementById('navlinks');
+  const btn=document.getElementById('hamBtn');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+  document.body.style.overflow=nav.classList.contains('open')?'hidden':'';
+}
+function closeMobileNav(){
+  const nav=document.getElementById('navlinks');
+  const btn=document.getElementById('hamBtn');
+  nav.classList.remove('open');
+  btn.classList.remove('open');
+  document.body.style.overflow='';
+}
+// Close mobile nav when clicking outside
+document.addEventListener('click',function(e){
+  const nav=document.getElementById('navlinks');
+  const btn=document.getElementById('hamBtn');
+  if(nav&&nav.classList.contains('open')&&!nav.contains(e.target)&&!btn.contains(e.target)){
+    closeMobileNav();
+  }
+});
+
 function showPage(p){
   document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-'+p).classList.add('active');
@@ -1614,14 +1724,28 @@ function buildCarCard(d){
 }
 
 let carPos = 0;
-const carVis = 3;
-const carMax = CAR_DOCS.length - carVis;
+function getCarVis(){return window.innerWidth<=600?1:window.innerWidth<=900?2:3;}
+let carVis = getCarVis();
+let carMax = CAR_DOCS.length - carVis;
 
 function initCarousel(){
+  carVis = getCarVis();
+  carMax = CAR_DOCS.length - carVis;
+  carPos = 0;
   const track = document.getElementById('carTrack');
   const dots  = document.getElementById('carDots');
   if(!track) return;
   track.innerHTML = CAR_DOCS.map(buildCarCard).join('');
+
+  // Set card width dynamically based on visible count
+  const gap = 24;
+  const wrapW = track.parentElement.offsetWidth - 120; // subtract arrow padding
+  const cardW = Math.floor((wrapW - gap*(carVis-1)) / carVis);
+  Array.from(track.children).forEach(c=>{
+    c.style.flex=`0 0 ${cardW}px`;
+    c.style.minWidth=`${cardW}px`;
+  });
+
   if(dots){
     dots.innerHTML = '';
     for(let i=0;i<=carMax;i++){
@@ -1631,13 +1755,14 @@ function initCarousel(){
       dots.appendChild(b);
     }
   }
-  // Touch support
+  // Touch swipe support
   let tx=0;
   track.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
-  track.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>50){d>0?carNext():carPrev();}});
+  track.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>40){d>0?carNext():carPrev();}});
 }
 
 function goToCar(idx){
+  carMax = CAR_DOCS.length - carVis;
   carPos=Math.max(0,Math.min(idx,carMax));
   const track=document.getElementById('carTrack');
   const dots=document.getElementById('carDots');
@@ -1654,6 +1779,17 @@ function goToCar(idx){
 }
 function carPrev(){goToCar(carPos-1);}
 function carNext(){goToCar(carPos+1);}
+
+// Reinitialise on window resize
+let carResizeTimer;
+window.addEventListener('resize',()=>{
+  clearTimeout(carResizeTimer);
+  carResizeTimer=setTimeout(()=>{
+    const oldVis=carVis;
+    carVis=getCarVis();
+    if(oldVis!==carVis) initCarousel();
+  },200);
+});
 
 // Init on load
 initCarousel();
