@@ -29,6 +29,7 @@ export default async function handler(req, res) {
     const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!text) {
+      console.error('Gemini returned no text:', response.status, data?.error?.status, data?.error?.message);
       return res.status(502).json({ error: 'Empty response from AI' });
     }
 
