@@ -1499,19 +1499,16 @@ async function supabaseInsert(table,payload){
   return true;
 }
 /* ── Google Sheets: live "Excel" mirror for non-technical staff ──
-   Replace the URL below with your own Apps Script Web App URL (see setup guide).
-   Until replaced, this silently does nothing — Supabase storage above is unaffected. */
-const SHEET_WEBHOOK_URL='https://script.google.com/macros/s/AKfycbwEQgPSvaG78MkCwjmZyJsi7e-tgrMPHTi_FjFNwGLXLicxp5jHLGIUd5TY6hhC2befsA/exec';
+   Goes through /api/sheet, which holds the Apps Script URL and validates input.
+   Supabase storage above is unaffected if this fails. */
 function pushToSheet(type,payload){
-  if(!SHEET_WEBHOOK_URL||SHEET_WEBHOOK_URL.indexOf('PASTE_')===0)return;
-  // mode:'no-cors' is required — Google Apps Script blocks cross-origin responses
-  // but the POST still goes through and data is written to the Sheet
-  fetch(SHEET_WEBHOOK_URL+'?type='+encodeURIComponent(type),{
+  fetch('/api/sheet',{
     method:'POST',
-    mode:'no-cors',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify(Object.assign({type:type},payload))
-  }).catch(err=>console.warn('Sheet sync warning (data saved in Supabase):', err));
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(Object.assign({type:type},payload)),
+    keepalive:true
+  }).then(res=>{if(!res.ok)throw new Error('status '+res.status);})
+    .catch(err=>console.warn('Sheet sync warning (data saved in Supabase):', err));
 }
 /* ── EmailJS: booking confirmation emails, sent straight from the browser ──
    Free account at emailjs.com → create a Service + Template → paste the 3
@@ -1687,8 +1684,8 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
 function addMsg(txt,role){
   const d=document.createElement('div');
   d.className='msg msg-'+role;
-  // Escape user input before injecting; only bot messages use <br> (they come from our code, not the user)
-  d.innerHTML=role==='user'?escapeHtml(txt):txt.replace(/\n/g,'<br>');
+  // Escape everything: bot messages can contain AI-generated text
+  d.innerHTML=escapeHtml(txt).replace(/\n/g,'<br>');
   document.getElementById('chatMsgs').appendChild(d);
   document.getElementById('chatMsgs').scrollTop=99999;
   return d;
