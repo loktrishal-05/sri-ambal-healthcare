@@ -1,5 +1,9 @@
 # Sri Ambal Healthcare — Official Website
 
+**Live: https://sri-ambal-healthcare.vercel.app**
+
+Patients can find a department from their symptoms, browse doctors and branches, book an appointment and send a message.
+
 Multi-specialty hospital website for Sri Ambal Healthcare, Chennai.
 Branches: Ayapakkam (Main) and Avadi.
 
@@ -20,7 +24,6 @@ Branches: Ayapakkam (Main) and Avadi.
 
 ## Deployment
 Push to this repo. Vercel auto-deploys within ~30 seconds.
-Live URL: https://sri-ambal-healthcare.vercel.app
 
 ## Database
 Supabase project: https://supabase.com/dashboard/project/apnkzhvhqkgopjqcbzbd
