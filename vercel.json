@@ -1,12 +1,10 @@
 {
   "version": 2,
   "functions": {
-    "api/chat.js": { "maxDuration": 15 }
+    "api/chat.js": { "maxDuration": 15 },
+    "api/sheet.js": { "maxDuration": 15 }
   },
-  "routes": [
-    { "src": "/api/chat", "dest": "/api/chat.js" },
-    { "src": "/(.*)", "dest": "/index.html" }
-  ],
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",

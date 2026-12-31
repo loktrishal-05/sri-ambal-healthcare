@@ -10,7 +10,7 @@ Branches: Ayapakkam (Main) and Avadi.
 ## Features
 - Appointment booking → saved to Supabase + Google Sheets
 - Contact form → saved to Supabase + Google Sheets
-- Aria AI chatbot powered by Gemini 2.0 Flash
+- Aria AI chatbot powered by Gemini 3.6 Flash
 - Doctor directory with 32 specialists
 - Gallery, Blog, Locations, Dashboard pages
 
@@ -25,9 +25,16 @@ Branches: Ayapakkam (Main) and Avadi.
 ## Deployment
 Push to this repo. Vercel auto-deploys within ~30 seconds.
 
+Environment variables (Vercel > Project > Settings > Environment Variables):
+- `GEMINI_API_KEY`: chatbot (`api/chat.js`)
+- `SHEET_WEBHOOK_URL`: Google Apps Script web app URL (`api/sheet.js`). Never put it in `index.html`.
+
+Tests: `node --test tests/*.test.mjs` (Node 22+)
+
 ## Database
 Supabase project: https://supabase.com/dashboard/project/apnkzhvhqkgopjqcbzbd
 Tables: `appointments`, `contact_messages`
+Access check: run `supabase/rls_check.sql` in the SQL Editor. Anonymous visitors may only insert.
 
 ## Notes
 - The Supabase **anon/public** key is safe to include in frontend code (it is designed for this).
